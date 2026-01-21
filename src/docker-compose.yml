@@ -1,0 +1,24 @@
+# version: '3.9'
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/dockerfile
+    environment:
+      - SOILSENSE_DATA=/data 
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/caf_sensors_interpolation/Daily:/data/caf_sensors_interpolation/Daily:ro
+      - ./data/caf_sensors_interpolation/Hourly:/data/caf_sensors_interpolation/Hourly:ro
+      - models:/app/models
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+volumes:
+  models: {}
